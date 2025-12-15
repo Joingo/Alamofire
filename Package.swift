@@ -36,6 +36,9 @@ let package = Package(name: "Alamofire",
                       targets: [.target(name: "Alamofire",
                                         path: "Source",
                                         exclude: ["Info.plist"],
+                                        swiftSettings: [
+                                            .unsafeFlags(["-enable-library-evolution"])
+                                        ],
                                         linkerSettings: [.linkedFramework("CFNetwork",
                                                                           .when(platforms: [.iOS,
                                                                                             .macOS,
