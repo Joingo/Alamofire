@@ -1,4 +1,4 @@
-// swift-tools-version: 6.0
+// swift-tools-version: 6.2
 //
 //  Package.swift
 //
@@ -31,14 +31,13 @@ let package = Package(name: "Alamofire",
                                   .tvOS(.v12),
                                   .watchOS(.v4)],
                       products: [
-                          .library(name: "Alamofire", targets: ["Alamofire"]),
-                          .library(name: "AlamofireDynamic", type: .dynamic, targets: ["Alamofire"])
+                          .library(name: "Alamofire", type: .dynamic, targets: ["Alamofire"]),
                       ],
                       targets: [.target(name: "Alamofire",
                                         path: "Source",
                                         exclude: ["Info.plist"],
                                         resources: [.process("PrivacyInfo.xcprivacy")],
-                                        swiftSettings: [.enableUpcomingFeature("ExistentialAny")],
+                                        swiftSettings: [.enableUpcomingFeature("ExistentialAny"), .unsafeFlags(["-enable-library-evolution"])],
                                         linkerSettings: [.linkedFramework("CFNetwork",
                                                                           .when(platforms: [.iOS,
                                                                                             .macOS,
